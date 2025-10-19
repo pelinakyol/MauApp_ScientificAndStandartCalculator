@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PelinHesapMakinesi.Pages.StandardCalculatorPage"
+             Title="Standart Hesap Makinesi">
+
+    <Grid RowDefinitions="Auto, *" ColumnDefinitions="*" Padding="10">
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="{StaticResource AccentPink}" Offset="0.0" />
+                <GradientStop Color="{StaticResource AccentBlue}" Offset="1.0" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Border Grid.Row="0" Stroke="{StaticResource AccentPurple}" BackgroundColor="#80FFFFFF" StrokeThickness="4" Padding="10" Margin="5" HeightRequest="120">
+            <VerticalStackLayout Spacing="5" VerticalOptions="End">
+                <Label x:Name="equationLabel" FontSize="20" TextColor="{StaticResource Primary}" HorizontalTextAlignment="End" />
+                <Label x:Name="resultLabel" Text="0" FontSize="48" FontAttributes="Bold" TextColor="{StaticResource Primary}" HorizontalTextAlignment="End" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnSpacing="10" RowSpacing="10" Padding="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Row="0" Grid.Column="0" Text="%" Style="{StaticResource FunctionButton}" Clicked="OnPercentageClicked"/>
+            <Button Grid.Row="0" Grid.Column="1" Text="CE" Style="{StaticResource FunctionButton}" Clicked="OnClearEntryClicked"/>
+            <Button Grid.Row="0" Grid.Column="2" Text="C" Style="{StaticResource FunctionButton}" Clicked="OnClearClicked"/>
+            <Button Grid.Row="0" Grid.Column="3" Text="⌫" Style="{StaticResource FunctionButton}" Clicked="OnBackspaceClicked"/>
+
+            <Button Grid.Row="1" Grid.Column="0" Text="1/x" Style="{StaticResource FunctionButton}" Clicked="OnInverseClicked"/>
+            <Button Grid.Row="1" Grid.Column="1" Text="x²" Style="{StaticResource FunctionButton}" Clicked="OnSquareClicked"/>
+            <Button Grid.Row="1" Grid.Column="2" Text="√" Style="{StaticResource FunctionButton}" Clicked="OnRootClicked"/>
+            <Button Grid.Row="1" Grid.Column="3" Text="/" Style="{StaticResource FunctionButton}" Clicked="OnOperatorClicked"/>
+
+            <Button Grid.Row="2" Grid.Column="0" Text="7" Style="{StaticResource NumberButton}" Clicked="OnNumberClicked"/>
+            <Button Grid.Row="2" Grid.Column="1" Text="8" Style="{StaticResource NumberButton}" Clicked="OnNumberClicked"/>
+            <Button Grid.Row="2" Grid.Column="2" Text="9" Style="{StaticResource NumberButton}" Clicked="OnNumberClicked"/>
+            <Button Grid.Row="2" Grid.Column="3" Text="*" Style="{StaticResource FunctionButton}" Clicked="OnOperatorClicked"/>
+
+            <Button Grid.Row="3" Grid.Column="0" Text="4" Style="{StaticResource NumberButton}" Clicked="OnNumberClicked"/>
+            <Button Grid.Row="3" Grid.Column="1" Text="5" Style="{StaticResource NumberButton}" Clicked="OnNumberClicked"/>
+            <Button Grid.Row="3" Grid.Column="2" Text="6" Style="{StaticResource NumberButton}" Clicked="OnNumberClicked"/>
+            <Button Grid.Row="3" Grid.Column="3" Text="-" Style="{StaticResource FunctionButton}" Clicked="OnOperatorClicked"/>
+
+            <Button Grid.Row="4" Grid.Column="0" Text="1" Style="{StaticResource NumberButton}" Clicked="OnNumberClicked"/>
+            <Button Grid.Row="4" Grid.Column="1" Text="2" Style="{StaticResource NumberButton}" Clicked="OnNumberClicked"/>
+            <Button Grid.Row="4" Grid.Column="2" Text="3" Style="{StaticResource NumberButton}" Clicked="OnNumberClicked"/>
+            <Button Grid.Row="4" Grid.Column="3" Text="+" Style="{StaticResource FunctionButton}" Clicked="OnOperatorClicked"/>
+
+            <Button Grid.Row="5" Grid.Column="0" Text="+/-" Style="{StaticResource NumberButton}" Clicked="OnPlusMinusClicked"/>
+            <Button Grid.Row="5" Grid.Column="1" Text="0" Style="{StaticResource NumberButton}" Clicked="OnNumberClicked"/>
+            <Button Grid.Row="5" Grid.Column="2" Text="." Style="{StaticResource NumberButton}" Clicked="OnNumberClicked"/>
+            <Button Grid.Row="5" Grid.Column="3" Text="=" Style="{StaticResource EqualsButton}" Clicked="OnEqualsClicked"/>
+        </Grid>
+    </Grid>
+</ContentPage>
